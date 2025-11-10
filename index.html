@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <title>質問調査</title>
+    <script src="jspsych.js"></script>
+    <script src="plugin-html-slider-response.js"></script>
+    <link rel="stylesheet" href="jspsych.css" />
+    <style>
+      body {
+        font-family: sans-serif;
+        background-color: #f9f9f9;
+        padding: 2em;
+      }
+      .jspsych-content {
+        max-width: 800px;
+        margin: auto;
+      }
+    </style>
+  </head>
+  <body></body>
+  <script>
+   var jsPsych = initJsPsych({
+     on_finish: function () {
+       jsPsych.data.displayData('csv'); //終了後CSV形式でデータを画面上に表示
+       jsPsych.data.get().localSave('csv', 'data.csv');
+     }
+   });
+
+
+    const vas_questions = [
+      // A. 香りについての評価（10項目）
+      ["香りの強さ", "全く感じなかった", "非常に強く感じた"],
+      ["香りへの慣れ（時間が経つにつれて感じにくくなった）", "全く慣れなかった", "非常に慣れた"],
+      ["実験終了時の残り香（部屋に香りが残っている）", "全く残っていない", "非常に残っている"],
+      ["香りの快・不快感（ヘドニック価）", "非常に不快だった", "非常に快適だった"],
+      ["香りへの意識", "全く意識しなかった", "非常に強く意識した"],
+      ["香りがリラックスに寄与した度合い", "全く寄与しなかった", "非常に強く寄与した"],
+      ["香りが集中に寄与した度合い", "全く寄与しなかった", "非常に強く寄与した"],
+      ["香りによって気分がすっきりした", "全くそうでなかった", "非常にそうであった"],
+      ["香りが課題のやりやすさに与えた影響", "非常にやりにくくなった", "非常にやりやすくなった"],
+      ["香りが時間の感じ方に与えた影響", "全く影響しなかった", "非常に強く影響した"],
+
+      // B. 実験中の心理状態（10項目）
+      ["リラックスしていた", "全くリラックスしていなかった", "非常にリラックスしていた"],
+      ["緊張／不安を感じた", "全く感じなかった", "非常に強く感じた"],
+      ["眠気を感じた", "全く感じなかった", "非常に強く感じた"],
+      ["課題に集中できていた", "全くできていなかった", "非常にできていた"],
+      ["課題に没頭し、時間を忘れた", "全くなかった", "非常によくあった"],
+      ["退屈だった", "全く退屈でなかった", "非常に退屈だった"],
+      ["時間の流れの速さ（主観）", "非常に遅かった", "非常に速かった"],
+      ["時間の経過を意識していた（タイム・モニタリング）", "全く意識しなかった", "非常に強く意識した"],
+      ["自分のペースで課題を行えた（コントロール感）", "全く行えなかった", "非常に行えた"],
+      ["全体として前向きで快適な気分だった", "全くそうでなかった", "非常にそうであった"]
+    ];
+
+    const timeline = vas_questions.map((q, index) => ({
+      type: jsPsychHtmlSliderResponse,
+      stimulus: `<p style="font-size: 1.2em;">${q[0]}</p>`,
+      labels: [q[1], q[2]],
+      slider_start: 50,
+      slider_width: 600,
+      require_movement: true,
+      prompt: "<p>スライダーを動かして回答してください。</p>",
+      data: { question_id: index + 1, question_text: q[0] }
+    }));
+
+    jsPsych.run(timeline);
+  </script>
+</html>
